@@ -66,6 +66,12 @@ jobs:
       - name: Assemble AAR (debug + release)
         run: gradle :bridge:assembleDebug :bridge:assembleRelease --no-daemon --stacktrace --console=plain
 
+      - name: Compile example/ sample
+        run: |
+          mkdir -p bridge/src/main/java/example
+          cp example/AgentLoopExample.kt bridge/src/main/java/example/
+          gradle :bridge:compileDebugKotlin --no-daemon --stacktrace --console=plain
+
       - name: Build report
         if: always()
         run: |
