@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bridge_service_label">Agent 无障碍桥接</string>
+    <string name="bridge_service_desc">将当前界面结构暴露给自动化 Agent，用于本人设备上的辅助操作与界面测试。不会上传界面内容，密码类字段默认脱敏。</string>
+</resources>

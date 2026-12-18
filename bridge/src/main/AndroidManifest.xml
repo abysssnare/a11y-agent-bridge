@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+      注意：无障碍服务不需要在宿主 App 里申请运行时权限。
+      android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" 保证只有系统能绑定。
+      Android 12+ 显式声明 exported；label/description 会显示在系统「无障碍」设置页。
+    -->
+    <application>
+        <service
+            android:name=".BridgeService"
+            android:exported="true"
+            android:label="@string/bridge_service_label"
+            android:description="@string/bridge_service_desc"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+    </application>
+
+</manifest>
