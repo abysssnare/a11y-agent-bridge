@@ -188,7 +188,7 @@ class GestureInjector(
                 }
             }
         }
-        val (from, to): Pair<Pair<Float, Float>, Pair<Float, Float>> = when (direction) {
+        val (from, to) = when (direction) {
             ScrollDirection.DOWN -> (500f to 780f) to (500f to 220f)
             ScrollDirection.UP -> (500f to 220f) to (500f to 780f)
             ScrollDirection.RIGHT -> (780f to 500f) to (220f to 500f)
